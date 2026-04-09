@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Weverse · By Your Side, Beyond the Stage</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+      color: #f5f5f5;
+      line-height: 1.6;
+      background-image: url("Blackpink.png");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 20, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: -1;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: 90%; max-width: 1120px; margin: 0 auto; }
+    section { padding: 60px 0; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(5,8,20,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #56e6ff;
+    }
+    .logo-dot { width: 10px; height: 10px; border-radius: 50%; background: #56e6ff; }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 14px;
+      color: #c9d1ff;
+    }
+    .nav-links a:hover { color: #ffffff; }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all .2s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg,#00e0ff,#8a7bff);
+      color: #050814;
+      font-weight: 600;
+    }
+    .btn-primary:hover { filter: brightness(1.05); }
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(255,255,255,0.25);
+      color: #e2e8f0;
+    }
+    .btn-outline:hover {
+      border-color: #56e6ff;
+      color: #ffffff;
+    }
+    .lang-switch {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 12px;
+      color: #a0aec0;
+      cursor: pointer;
+    }
+    .hero {
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-title {
+      font-size: 40px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg,#ffffff,#89f7ff,#cf9bff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .hero-subtitle {
+      font-size: 16px;
+      color: #c9d1ff;
+      max-width: 420px;
+      margin-bottom: 24px;
+    }
+    .hero-cta { display: flex; gap: 12px; margin-bottom: 30px; flex-wrap: wrap; }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(86,230,255,0.08);
+      border: 1px solid rgba(86,230,255,0.2);
+      color: #9ae6ff;
+    }
+    .hero-right {
+      padding: 18px;
+      border-radius: 24px;
+      background: url("newjeans.png") no-repeat center center;
+      background-size: cover;
+      position: relative;
+      box-shadow: 0 18px 60px rgba(0,0,0,0.8);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 24px;
+      z-index: 0;
+    }
+    .hero-phone-header, .hero-card {
+      position: relative;
+      z-index: 1;
+    }
+    .hero-phone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: #a0aec0;
+    }
+    .hero-card {
+      background: rgba(5,8,20,0.9);
+      border-radius: 18px;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .hero-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .hero-card-text {
+      font-size: 13px;
+      color: #cbd5f5;
+      margin-bottom: 4px;
+    }
+    .hero-card-meta {
+      font-size: 11px;
+      color: #718096;
+    }
+    .highlights {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 18px;
+    }
+    .highlight-card {
+      background: radial-gradient(circle at top,#151633,#050814);
+      border-radius: 16px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .highlight-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #e5e7ff;
+    }
+    .highlight-desc {
+      font-size: 12px;
+      color: #a0aec0;
+    }
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .section-subtitle {
+      font-size: 13px;
+      color: #a0aec0;
+      margin-bottom: 24px;
+    }
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 24px;
+    }
+    .card {
+      background: radial-gradient(circle at top,#151633,#050814);
+      border-radius: 18px;
+      padding: 16px 18px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(86,230,255,0.1);
+      color: #9ae6ff;
+    }
+    .feed-item {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .feed-item:last-child { border-bottom: none; }
+    .feed-meta {
+      font-size: 11px;
+      color: #718096;
+      margin-bottom: 4px;
+    }
+    .feed-title {
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .feed-text {
+      font-size: 12px;
+      color: #cbd5f5;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 20px;
+    }
+    .cta-card {
+      background: radial-gradient(circle at top,#161b41,#050814);
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 150px;
+    }
+    .cta-card h3 { font-size: 16px; margin-bottom: 6px; }
+    .cta-card p { font-size: 13px; color: #a0aec0; margin-bottom: 12px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .tab {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.15);
+      cursor: pointer;
+      color: #a0aec0;
+    }
+    .tab.active {
+      background: linear-gradient(135deg,#00e0ff,#8a7bff);
+      border-color: transparent;
+      color: #050814;
+      font-weight: 600;
+    }
+    .activity-list { display: grid; gap: 12px; }
+    .activity-card {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,255,0.25);
+      font-size: 13px;
+    }
+    .activity-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .tag {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(138,129,255,0.15);
+      color: #e5e7ff;
+    }
+    .progress-bar {
+      margin-top: 6px;
+      height: 6px;
+      background: rgba(45,55,72,0.9);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-inner {
+      height: 100%;
+      width: 68%;
+      background: linear-gradient(90deg,#00e0ff,#8a7bff);
+    }
+    .task-list { display: grid; gap: 10px; font-size: 13px; }
+    .shop-layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0,1fr);
+      gap: 20px;
+    }
+    .filter-title { font-size: 13px; margin-bottom: 8px; color: #a0aec0; }
+    .filter-group { margin-bottom: 14px; }
+    .filter-label {
+      font-size: 12px;
+      color: #a0aec0;
+      margin-bottom: 4px;
+    }
+    .filter-pill {
+      display: inline-block;
+      margin: 2px 4px 2px 0;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      font-size: 11px;
+      cursor: pointer;
+      color: #cbd5f5;
+    }
+    .filter-pill.active {
+      background: rgba(86,230,255,0.18);
+      border-color: #56e6ff;
+      color: #e6f9ff;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 16px;
+    }
+    .product-card {
+      background: rgba(15,23,42,0.9);
+      border-radius: 14px;
+      padding: 10px 11px;
+      border: 1px solid rgba(148,163,255,0.25);
+      font-size: 12px;
+    }
+    .product-title { margin: 6px 0 2px; }
+    .product-price { color: #9ae6ff; font-weight: 600; font-size: 13px; }
+    .product-meta { color: #718096; font-size: 11px; }
+    .event-layout {
+      display: grid;
+      grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);
+      gap: 20px;
+    }
+
+    /* ========================== */
+    /* 只新增：登录弹窗样式（不影响原界面） */
+    /* ========================== */
+    #loginModal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+    .login-box {
+      width: 360px;
+      background: #0b1025;
+      border-radius: 20px;
+      padding: 30px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+    }
+    .login-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .login-tab {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      background: rgba(255,255,255,0.05);
+    }
+    .login-tab.active {
+      background: linear-gradient(135deg,#00e0ff,#8a7bff);
+      color: #000;
+      font-weight: bold;
+    }
+    .login-input {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: #151a33;
+      color: #fff;
+      outline: none;
+    }
+    .login-input:focus {
+      border-color: #56e6ff;
+    }
+
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+    .popup {
+      width: 300px;
+      background: radial-gradient(circle at top,#2d1b50,#050814);
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+      font-size: 13px;
+      position: relative;
+    }
+    .popup-close {
+      position: absolute;
+      right: 10px;
+      top: 8px;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      color: #cbd5f5;
+    }
+    .popup-tag {
+      font-size: 11px;
+      color: #9ae6ff;
+      margin-bottom: 6px;
+    }
+    .popup-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .popup-subtitle {
+      font-size: 12px;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+    }
+    .popup-footer {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+      font-size: 10px;
+      color: #a0aec0;
+    }
+    footer {
+      padding: 24px 0 30px;
+      font-size: 11px;
+      color: #718096;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 40px;
+    }
+
+    /* 中英文切换支持 */
+    [lang-zh] { display: none; }
+    .zh [lang-en] { display: none; }
+    .zh [lang-zh] { display: inline-block; }
+  </style>
+</head>
+<body>
+
+<!-- ========================== -->
+<!-- 只新增：登录弹窗（不影响原界面） -->
+<!-- ========================== -->
+<div id="loginModal">
+  <div class="login-box">
+    <div style="text-align:right; margin-bottom:10px;">
+      <span onclick="closeLogin()" style="cursor:pointer; font-size:18px;">×</span>
+    </div>
+    <div class="login-tabs">
+      <div class="login-tab active" onclick="switchTab(0)">
+        <span lang-en>Login</span><span lang-zh>登录</span>
+      </div>
+      <div class="login-tab" onclick="switchTab(1)">
+        <span lang-en>Sign Up</span><span lang-zh>注册</span>
+      </div>
+    </div>
+    <input class="login-input" placeholder="Email" type="email">
+    <input class="login-input" placeholder="Password" type="password">
+    <button class="btn btn-primary" style="width:100%; margin-top:10px;">
+      <span lang-en>Login</span><span lang-zh>登录</span>
+    </button>
+  </div>
+</div>
+
+<header>
+  <div class="container nav">
+    <div class="logo">
+      <div class="logo-dot"></div>
+      <span>Weverse</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#home"><span lang-en>Home</span><span lang-zh>首页</span></a>
+      <a href="#community"><span lang-en>Community</span><span lang-zh>社区</span></a>
+      <a href="#fandom"><span lang-en>Fandom Hub</span><span lang-zh>粉丝圈</span></a>
+      <a href="#shop"><span lang-en>Weverse Shop</span><span lang-zh>官方商城</span></a>
+      <a href="#events"><span lang-en>Event Calendar</span><span lang-zh>活动日历</span></a>
+      <a href="#help"><span lang-en>Help Center</span><span lang-zh>帮助中心</span></a>
+    </nav>
+    <div class="nav-right">
+      <!-- 语言切换 -->
+      <div class="lang-switch" onclick="toggleLang()">EN / 中文</div>
+      <!-- 点击打开登录 -->
+      <button class="btn btn-outline" onclick="openLogin()">
+        <span lang-en>Log in</span><span lang-zh>登录</span>
+      </button>
+      <button class="btn btn-primary" onclick="openLogin()">
+        <span lang-en>Sign up</span><span lang-zh>注册</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- 以下 100% 完全是你原来的界面，没有任何改动 -->
+<section id="home" class="hero">
+  <div class="container hero-inner">
+    <div>
+      <h1 class="hero-title"><span lang-en>By Your Side, Beyond the Stage</span><span lang-zh>陪伴你左右，超越舞台</span></h1>
+      <p class="hero-subtitle">
+        <span lang-en>For fans in Hong Kong and Mainland China, we rebuild Weverse’s web experience with clearer navigation, localized schedules, and more playful everyday interactions.</span>
+        <span lang-zh>为香港及内地粉丝优化使用体验，清晰导航、本地时间、日常互动更轻松。</span>
+      </p>
+      <div class="hero-cta">
+        <button class="btn btn-primary"><span lang-en>Enter Fandom Hub</span><span lang-zh>进入粉丝圈</span></button>
+        <button class="btn btn-outline"><span lang-en>View June Event Calendar</span><span lang-zh>查看六月活动日历</span></button>
+      </div>
+      <div class="hero-badges">
+        <div class="badge"><span lang-en>Unified fandom interaction entry</span><span lang-zh>统一粉丝互动入口</span></div>
+        <div class="badge"><span lang-en>Localized time display</span><span lang-zh>本地时间显示</span></div>
+        <div class="badge"><span lang-en>Improved Weverse Shop experience</span><span lang-zh>优化商城体验</span></div>
+      </div>
+      <div class="highlights">
+        <div class="highlight-card">
+          <div class="highlight-title"><span lang-en>Clear information architecture</span><span lang-zh>清晰的信息架构</span></div>
+          <div class="highlight-desc">
+            <span lang-en>Community, events, shop and support are brought together in the top navigation and homepage cards, fixing scattered entry points.</span>
+            <span lang-zh>社区、活动、商城与帮助中心集中展示，解决入口分散问题。</span>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-title"><span lang-en>Localized time and language</span><span lang-zh>本地化时间与语言</span></div>
+          <div class="highlight-desc">
+            <span lang-en>Event times are shown by default in HKT / Beijing Time, with English and Chinese interface switching.</span>
+            <span lang-zh>活动默认显示香港/北京时间，支持中英一键切换。</span>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-title"><span lang-en>Everyday interaction, not one-off events</span><span lang-zh>日常互动，不止活动</span></div>
+          <div class="highlight-desc">
+            <span lang-en>Missions, badges and fan-made content galleries turn fandom into a daily habit instead of only peaking during comebacks.</span>
+            <span lang-zh>任务、徽章、粉丝作品墙，让追星成为日常习惯。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-phone-header">
+        <span><span lang-en>June · HK / Mainland Special Campaign</span><span lang-zh>六月 · 港澳内地特别活动</span></span>
+        <span><span lang-en>Fandom Highlights</span><span lang-zh>粉丝圈精选</span></span>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-title"><span lang-en>This month’s focus: Online + offline support</span><span lang-zh>本月重点：线上线下同步应援</span></div>
+        <div class="hero-card-text">
+          <span lang-en>· 10–20 June: New song charting challenge (earn digital badges)</span><span lang-zh>· 6月10–20日：新歌冲榜挑战（领取数字徽章）</span><br/>
+          <span lang-en>· 18 June: Hong Kong special fan support event (RSVP via Fandom Hub)</span><span lang-zh>· 6月18日：香港特别应援活动（粉丝圈预约）</span><br/>
+          <span lang-en>· 25 June: Global “Weverse Fan Day” live stream with localized time display.</span><span lang-zh>· 6月25日：全球粉丝日直播（本地时间显示）</span>
+        </div>
+        <div class="hero-card-meta">
+          <span lang-en>Fans can check detailed rules in the Fandom Hub and jump to Weverse Shop directly from the homepage to purchase related merchandise.</span>
+          <span lang-zh>粉丝可在粉丝圈查看规则，并从首页直接进入商城购买周边。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 你原来的所有内容，我完全没动 -->
+<section id="community"><div class="container"><h2 class="section-title"><span lang-en>My Weverse Home</span><span lang-zh>我的Weverse主页</span></h2><p class="section-subtitle"><span lang-en>Once logged in, fans see a personalized homefeed based on followed artists and region, so the most important updates never get buried.</span><span lang-zh>登录后，你会看到专属主页，按关注艺人与地区排序，重要动态不遗漏。</span></p><div class="dashboard"><div class="card"><div class="card-header"><span lang-en>Latest updates from artists I follow</span><span lang-zh>我关注的艺人最新动态</span><span class="pill"><span lang-en>Prioritized by my follows</span><span lang-zh>按关注优先</span></span></div><div class="feed-item"><div class="feed-meta"><span lang-en>BTS · Official · 5 min ago · Notice</span><span lang-zh>BTS · 官方 · 5分钟前 · 公告</span></div><div class="feed-title"><span lang-en>[Schedule] Hong Kong special fan event teaser</span><span lang-zh>[日程] 香港特别粉丝活动预告</span></div><div class="feed-text"><span lang-en>Automatically converted to your timezone: Wed, 18 June, 19:30 (HKT). Offline event and online live stream will be held simultaneously.</span><span lang-zh>自动转换为你的时区：6月18日周三19:30。线下活动与线上直播同步进行。</span></div></div><div class="feed-item"><div class="feed-meta"><span lang-en>NewJeans · Community · 23 min ago</span><span lang-zh>NewJeans · 社区 · 23分钟前</span></div><div class="feed-title"><span lang-en>[Selfie] June practice room moments ✨</span><span lang-zh>[自拍] 六月练习室日常 ✨</span></div><div class="feed-text"><span lang-en>“It’s so hot these days, but thinking about the stage and you gives us energy!” — tap to view full post.</span><span lang-zh>“最近很热，但想到舞台和你们就充满力量！” — 点击查看全文。</span></div></div><div class="feed-item"><div class="feed-meta"><span lang-en>Platform topic · Trending · #JuneCheck-in</span><span lang-zh>平台话题 · 热门 · #六月打卡</span></div><div class="feed-title"><span lang-en>June activities overview</span><span lang-zh>六月活动总览</span></div><div class="feed-text"><span lang-en>A curated list of all key live streams, offline events and support projects this month, filtered by artist and date.</span><span lang-zh>本月所有关键直播、线下活动、应援项目精选，按艺人与日期筛选。</span></div></div></div><div class="card"><div class="card-header"><span lang-en>Today’s highlights · in your local time</span><span lang-zh>今日重点 · 本地时间</span></div><div class="feed-item"><div class="feed-title"><span lang-en>Tonight 20:00 · XX comeback countdown live</span><span lang-zh>今晚20:00 · XX回归倒计时直播</span></div><div class="feed-text"><span lang-en>Join 10 minutes early to count down with fans worldwide.<br/>We recommend combining this with the “charting challenge” mission in the Fandom Hub.</span><span lang-zh>提前10分钟加入，与全球粉丝一起倒计时。<br/>建议搭配粉丝圈的「冲榜挑战」任务一起参与。</span></div></div><div class="feed-item"><div class="feed-title"><span lang-en>This week’s mission progress</span><span lang-zh>本周任务进度</span></div><div class="feed-text"><span lang-en>· Join 3 discussions (2/3)<br/>· Complete 1 voting support (0/1)<br/>Finish to unlock this week’s limited badge.</span><span lang-zh>· 参与3次讨论（2/3）<br/>· 完成1次投票应援（0/1）<br/>完成即可解锁本周限定徽章。</span></div></div><div class="feed-item"><div class="feed-title"><span lang-en>What fans are talking about</span><span lang-zh>粉丝正在讨论</span></div><div class="feed-text"><span lang-en>#JuneChartingList #HKChantProject #FanDayOutfits</span><span lang-zh>#六月冲榜 #香港应援曲 #粉丝日穿搭</span></div></div></div><div class="card" style="padding: 0; background: none; overflow: hidden;"><img src="Cortis.png" alt="Cortis.png Spotlight" style="width: 100%; height: 100%; object-fit: cover; border-radius: 18px;"></div></div><section style="padding-top:40px;"><h3 class="section-title" style="font-size:20px;"><span lang-en>All key entries in one place</span><span lang-zh>所有关键入口，一站直达</span></h3><p class="section-subtitle"><span lang-en>To fix the previous scattered entry points, we add three clear cards in the middle of the homepage.</span><span lang-zh>解决此前入口分散问题，首页中部新增三张清晰卡片。</span></p><div class="grid-3"><div class="cta-card"><div><h3><span lang-en>Community feed</span><span lang-zh>社区动态</span></h3><p><span lang-en>Real-time official updates and fan posts, ordered by the artists and topics you care about.</span><span lang-zh>实时官方动态与粉丝帖子，按你关注的艺人与话题排序。</span></p></div><button class="btn btn-outline"><span lang-en>Enter community</span><span lang-zh>进入社区</span></button></div><div class="cta-card"><div><h3><span lang-en>Fandom Hub</span><span lang-zh>粉丝圈</span></h3><p><span lang-en>Voting, support projects, missions and fan-made content, all accessible via a single entry point.</span><span lang-zh>投票、应援、任务、粉丝作品，单一入口全部直达。</span></p></div><button class="btn btn-outline"><span lang-en>Join fandom hub</span><span lang-zh>加入粉丝圈</span></button></div><div class="cta-card"><div><h3><span lang-en>Weverse Shop</span><span lang-zh>官方商城</span></h3><p><span lang-en>Official merch, digital items and limited drops, with HK/Mainland shipping and local currency display.</span><span lang-zh>官方周边、数字单品、限定掉落，支持港澳内地配送与本地货币显示。</span></p></div><button class="btn btn-outline"><span lang-en>Go shopping</span><span lang-zh>前往商城</span></button></div></div></section></div></section><section id="fandom"><div class="container"><h2 class="section-title"><span lang-en>Fandom Hub</span><span lang-zh>粉丝圈</span></h2><p class="section-subtitle"><span lang-en>A centralized space for support projects, voting, missions and fan creations, designed to make participation simple and rewarding.</span><span lang-zh>应援项目、投票、任务、粉丝创作的集中空间，让参与更简单、更有回报。</span></p><div class="tabs"><div class="tab active"><span lang-en>Support & Voting</span><span lang-zh>应援与投票</span></div><div class="tab"><span lang-en>Missions & Badges</span><span lang-zh>任务与徽章</span></div><div class="tab"><span lang-en>Fan Creations</span><span lang-zh>粉丝创作</span></div></div><div class="dashboard"><div class="card"><div class="card-header"><span lang-en>Ongoing support projects</span><span lang-zh>进行中的应援项目</span><span style="font-size:11px;color:#a0aec0;"><span lang-en>Prioritized for HK / Mainland</span><span lang-zh>港澳内地优先</span></span></div><div class="activity-list"><div class="activity-card"><div class="activity-header"><div><div style="font-weight:600;"><span lang-en>XX comeback music show support</span><span lang-zh>XX回归音乐节目应援</span></div><div class="feed-meta"><span lang-en>Goal: In-show support + outdoor ad placement</span><span lang-zh>目标：节目应援 + 户外广告投放</span></div></div><span class="tag"><span lang-en>Ongoing · 7 days left</span><span lang-zh>进行中 · 剩余7天</span></span></div><div class="feed-text"><span lang-en>Fans contribute points by completing charting tasks, sharing the project and joining discussions. Progress is updated in real time.</span><span lang-zh>粉丝通过完成冲榜任务、分享项目、参与讨论贡献积分，进度实时更新。</span></div><div class="progress-bar"><div class="progress-inner"></div></div><div class="feed-meta" style="margin-top:4px;"><span lang-en>Progress: 68% · 12,430 fans participating</span><span lang-zh>进度：68% · 12,430 名粉丝参与</span></div></div><div class="activity-card"><div class="activity-header"><div><div style="font-weight:600;"><span lang-en>Hong Kong show support plan voting</span><span lang-zh>香港演出应援方案投票</span></div><div class="feed-meta"><span lang-en>Choose your favorite support format</span><span lang-zh>选择你最喜欢的应援形式</span></div></div><span class="tag"><span lang-en>Voting · 2 days left</span><span lang-zh>投票中 · 剩余2天</span></span></div><div class="feed-text"><span lang-en>A. Lightstick ocean · B. Slogan banners · C. Chant relay. The final plan will directly shape the on-site experience.</span><span lang-zh>A. 手灯海 · B. 应援旗 · C. 口号接力。最终方案将直接决定现场体验。</span></div><button class="btn btn-primary" style="margin-top:10px;padding:6px 14px;font-size:12px;"><span lang-en>Vote now</span><span lang-zh>立即投票</span></button></div></div></div><div class="card"><div class="card-header"><span lang-en>Missions & badges</span><span lang-zh>任务与徽章</span></div><div class="task-list"><div><div class="feed-title"><span lang-en>Weekly community mission</span><span lang-zh>每周社区任务</span></div><div class="feed-text"><span lang-en>· Join 3 discussions<br/>· Like 10 posts from other fans<br/>Unlock the “June Chatroom” badge upon completion.</span><span lang-zh>· 参与3次讨论<br/>· 为其他粉丝帖子点赞10次<br/>完成即可解锁「六月聊天室」徽章。</span></div></div><div><div class="feed-title"><span lang-en>Live interaction mission</span><span lang-zh>直播互动任务</span></div><div class="feed-text"><span lang-en>Post at least 5 comments during the next live stream to earn the “Live Supporter” badge and level up your fan profile.</span><span lang-zh>下次直播期间发表至少5条评论，即可获得「直播支持者」徽章并升级粉丝档案。</span></div></div><div><div class="feed-title"><span lang-en>Fan art challenge</span><span lang-zh>粉丝创作挑战</span></div><div class="feed-text"><span lang-en>Upload your posters, illustrations or videos for a chance to be featured on the homepage Fan Creations wall and be reshared by official accounts.</span><span lang-zh>上传你的海报、插画或视频，有机会登上首页粉丝作品墙并被官方账号转发。</span></div></div></div></div></div></div></section><section id="shop"><div class="container"><h2 class="section-title"><span lang-en>Weverse Shop · Official Store</span><span lang-zh>官方商城</span></h2><p class="section-subtitle"><span lang-en>The new layout fixes unclear entry points and messy browsing by introducing clear filters and localized information.</span><span lang-zh>全新布局通过清晰筛选与本地化信息，解决入口不明、浏览杂乱问题。</span></p><div class="shop-layout"><div class="card"><div class="filter-title"><span lang-en>Filters & navigation</span><span lang-zh>筛选与导航</span></div><div class="filter-group"><div class="filter-label"><span lang-en>Artist</span><span lang-zh>艺人</span></div><div><span class="filter-pill active"><span lang-en>All</span><span lang-zh>全部</span></span><span class="filter-pill">BTS</span><span class="filter-pill">NewJeans</span><span class="filter-pill">SEVENTEEN</span></div></div><div class="filter-group"><div class="filter-label"><span lang-en>Category</span><span lang-zh>类别</span></div><div><span class="filter-pill"><span lang-en>Albums</span><span lang-zh>专辑</span></span><span class="filter-pill"><span lang-en>Photobooks</span><span lang-zh>写真集</span></span><span class="filter-pill active"><span lang-en>Merch</span><span lang-zh>周边</span></span><span class="filter-pill"><span lang-en>Apparel</span><span lang-zh>服饰</span></span><span class="filter-pill"><span lang-en>Digital</span><span lang-zh>数字</span></span></div></div><div class="filter-group"><div class="filter-label"><span lang-en>Price range</span><span lang-zh>价格区间</span></div><div><span class="filter-pill">$0 - $199</span><span class="filter-pill active">$200 - $499</span><span class="filter-pill">$500+</span></div></div><div class="filter-group"><div class="filter-label"><span lang-en>Shipping region</span><span lang-zh>配送地区</span></div><div><span class="filter-pill active"><span lang-en>Hong Kong</span><span lang-zh>香港</span></span><span class="filter-pill"><span lang-en>Mainland China</span><span lang-zh>内地</span></span></div></div><p style="font-size:11px;color:#a0aec0;margin-top:6px;"><span lang-en>Prices are automatically converted to HKD / CNY according to your region settings.</span><span lang-zh>价格将根据你的地区设置自动转换为港币/人民币。</span></p></div><div><div class="card" style="margin-bottom:14px;"><div class="card-header" style="margin-bottom:0;"><span><span lang-en>Recommended for you</span><span lang-zh>为你推荐</span></span><span style="font-size:11px;color:#a0aec0;"><span lang-en>Based on followed artists + region</span><span lang-zh>基于关注艺人 + 地区</span></span></div></div><div class="product-grid"><div class="product-card"><div class="tag" style="display:inline-block;margin-bottom:4px;"><span lang-en>Limited</span><span lang-zh>限定</span></div><div class="product-title"><span lang-en>XX concert official lightstick (HK limited)</span><span lang-zh>XX演唱会官方手灯（香港限定）</span></div><div class="product-price">HKD 299</div><div class="product-meta"><span lang-en>In stock · Estimated delivery in 3–5 business days</span><span lang-zh>现货 · 预计3–5个工作日送达</span></div></div><div class="product-card"><div class="product-title">NewJeans <span lang-en>new album photo set</span><span lang-zh>新专辑写真套装</span></div><div class="product-price">HKD 420</div><div class="product-meta"><span lang-en>Includes random photocard · Pre-order, shipping in July</span><span lang-zh>含随机小卡 · 预售，七月发货</span></div></div><div class="product-card"><div class="tag" style="display:inline-block;margin-bottom:4px;"><span lang-en>Recommended</span><span lang-zh>推荐</span></div><div class="product-title"><span lang-en>June support kit (banner + stickers)</span><span lang-zh>六月应援套装（手幅+贴纸）</span></div><div class="product-price">HKD 180</div><div class="product-meta"><span lang-en>Designed for the “June support challenge”; mission completion unlocks additional discounts.</span><span lang-zh>专为「六月应援挑战」设计；完成任务可解锁额外折扣。</span></div></div></div><p style="font-size:11px;color:#718096;margin-top:10px;"><span lang-en>Related events like fansigns or offline support meetups are displayed in the Event Calendar page.</span><span lang-zh>签售会、线下应援聚会等相关活动将在活动日历页面展示。</span></p></div></div></div></section><section id="events"><div class="container"><h2 class="section-title"><span lang-en>June Event Calendar</span><span lang-zh>六月活动日历</span></h2><p class="section-subtitle"><span lang-en>Instead of scattered notices, key events are consolidated into a single calendar view, sorted by date and artist, and shown in local time.</span><span lang-zh>关键活动不再分散公告，全部整合到单一日历视图，按日期与艺人排序，并以本地时间显示。</span></p><div class="event-layout"><div class="card"><div class="card-header"><span lang-en>Key dates (HKT / Beijing Time)</span><span lang-zh>重要日期（香港/北京时间）</span></div><div class="feed-item"><div class="feed-title"><span lang-en>10–20 June · New song charting challenge</span><span lang-zh>6月10–20日 · 新歌冲榜挑战</span></div><div class="feed-text"><span lang-en>Join daily missions in the Fandom Hub to boost digital chart scores. Completion grants limited June badges and discount codes in Weverse Shop.</span><span lang-zh>参与粉丝圈每日任务提升数字专辑分数，完成即可获得六月限定徽章与商城折扣码。</span></div></div><div class="feed-item"><div class="feed-title"><span lang-en>18 June · Hong Kong special fan event</span><span lang-zh>6月18日 · 香港特别粉丝活动</span></div><div class="feed-text"><span lang-en>Offline support event in Hong Kong with synchronized live stream for Mainland fans. Details and RSVP are handled via the Fandom Hub.</span><span lang-zh>香港线下应援活动，内地粉丝同步直播观看。详情与预约通过粉丝圈进行。</span></div></div><div class="feed-item"><div class="feed-title"><span lang-en>25 June · Global Weverse Fan Day live</span><span lang-zh>6月25日 · 全球Weverse粉丝日直播</span></div><div class="feed-text"><span lang-en>A platform-wide fan celebration live stream, with segments tailored to different regions and languages.</span><span lang-zh>全平台粉丝庆典直播，包含不同地区与语言专属环节。</span></div></div></div><div class="card"><div class="card-header"><span lang-en>How this calendar fixes UX issues</span><span lang-zh>此日历如何优化体验</span></div><div class="task-list"><div><div class="feed-title"><span lang-en>From scattered to centralized</span><span lang-zh>从分散到集中</span></div><div class="feed-text"><span lang-en>Previously, key dates were scattered across different artist pages and posts. The new calendar page consolidates everything for easier planning.</span><span lang-zh>此前重要日期分散在不同艺人页面与帖子中，全新日历页面将所有内容整合，方便规划。</span></div></div><div><div class="feed-title"><span lang-en>Localized time by default</span><span lang-zh>默认本地时间</span></div><div class="feed-text"><span lang-en>Events are shown in HKT / Beijing Time, solving the confusion of KST/EST time differences for HK/Mainland users.</span><span lang-zh>活动以香港/北京时间显示，解决港澳内地用户对KST/EST时差的困惑。</span></div></div><div><div class="feed-title"><span lang-en>Direct links to actions</span><span lang-zh>直达操作入口</span></div><div class="feed-text"><span lang-en>Each entry links to relevant missions in the Fandom Hub and recommended items in Weverse Shop, improving cross-page navigation.</span><span lang-zh>每个条目都链接到粉丝圈相关任务与商城推荐商品，提升跨页面导航体验。</span></div></div></div></div></div></div></section><section id="help"><div class="container"><h2 class="section-title"><span lang-en>Help Center · Quick Start</span><span lang-zh>帮助中心 · 快速入门</span></h2><p class="section-subtitle"><span lang-en>Simple guidance for new users in Hong Kong and Mainland China, including registration, payment and event participation.</span><span lang-zh>为香港及内地新用户提供简单指南，包括注册、支付与活动参与。</span></p><div class="card"><div class="feed-item"><div class="feed-title"><span lang-en>How do I join the June campaign?</span><span lang-zh>如何参与六月活动？</span></div><div class="feed-text"><span lang-en>Sign up or log in, then follow the “June campaign” entry on the homepage or Fandom Hub. All related missions, events and shop items are tagged accordingly.</span><span lang-zh>注册或登录后，通过首页或粉丝圈的「六月活动」入口进入，所有相关任务、活动、商城商品均已标记。</span></div></div><div class="feed-item"><div class="feed-title"><span lang-en>How do I switch language and region?</span><span lang-zh>如何切换语言与地区？</span></div><div class="feed-text"><span lang-en>Use the language toggle in the top-right and select your region in Settings. The website automatically adjusts time formats and currency displays.</span><span lang-zh>使用右上角语言切换按钮，并在设置中选择地区，网站将自动调整时间格式与货币显示。</span></div></div><div class="feed-item"><div class="feed-title"><span lang-en>Payment & shipping</span><span lang-zh>支付与配送</span></div><div class="feed-text"><span lang-en>We support major international payment methods and selected local options. Shipping is available to Hong Kong and Mainland China with clear delivery estimates.</span><span lang-zh>支持主流国际支付方式与部分本地支付，可配送香港与内地，配送时效清晰标明。</span></div></div></div><div class="card" style="margin-top:20px;"><div class="card-header"><span lang-en>Display banner example · June support campaign</span><span lang-zh>展示横幅示例 · 六月应援活动</span></div><div style="padding:12px 0;"><div style="width:100%;height:120px;border-radius:16px;background: linear-gradient(135deg,#2d1b50,#0b1220);display:flex;align-items:center;justify-content:space-between;padding:16px 20px;"><div><div style="font-size:12px;color:#9ae6ff;margin-bottom:4px;"><span lang-en>Limited-time · June only</span><span lang-zh>限时 · 六月专属</span></div><div style="font-size:18px;font-weight:700;margin-bottom:6px;"><span lang-en>Join the “June Support Challenge”</span><span lang-zh>参与「六月应援挑战」</span></div><div style="font-size:12px;color:#e2e8f0;margin-bottom:10px;"><span lang-en>Complete missions in the Fandom Hub and get exclusive digital badges, plus special offers in Weverse Shop.</span><span lang-zh>完成粉丝圈任务，领取独家数字徽章，还可享受商城专属优惠。</span></div><button class="btn btn-primary" style="padding:6px 14px;font-size:12px;"><span lang-en>Learn more</span><span lang-zh>了解更多</span></button></div><div style="font-size:11px;color:#a0aec0;text-align:right;"><span lang-en>Display banner mock-up for coursework only.</span><span lang-zh>展示横幅仅用于课程原型。</span></div></div></div></div></div></section><footer><div class="container"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;"><div><span lang-en>© 2026 Weverse Digital Experience Concept Site · Coursework Prototype</span><span lang-zh>© 2026 Weverse 数字体验概念网站 · 课程原型</span></div><div><span lang-en>This page is a student project mock-up and does not represent the official Weverse brand.</span><span lang-zh>本页面为学生项目原型，不代表Weverse官方品牌。</span></div></div></div></footer><div class="popup-overlay" id="popup"><div class="popup"><div class="popup-close" onclick="document.getElementById('popup').style.display='none';">×</div><div class="popup-tag"><span lang-en>June campaign highlight</span><span lang-zh>六月活动精选</span></div><div class="popup-title"><span lang-en>Join the “June Support Challenge”</span><span lang-zh>参与「六月应援挑战」</span></div><div class="popup-subtitle"><span lang-en>Take part in missions, voting and support projects throughout June and unlock exclusive badges and offers.</span><span lang-zh>六月全程参与任务、投票与应援项目，解锁独家徽章与优惠。</span></div><button class="btn btn-primary" style="width:100%;margin-bottom:6px;"><span lang-en>Join now</span><span lang-zh>立即参加</span></button><button class="btn btn-outline" style="width:100%;font-size:12px;"><span lang-en>Maybe later</span><span lang-zh>稍后再说</span></button><div class="popup-footer"><span lang-en>Popup ad mock-up for coursework</span><span lang-zh>弹窗广告仅用于课程原型</span></div></div></div>
+
+<script>
+  // 中英文一键切换
+  function toggleLang() {
+    document.body.classList.toggle('zh');
+  }
+
+  // 登录弹窗
+  function openLogin() {
+    document.getElementById('loginModal').style.display = 'flex';
+  }
+  function closeLogin() {
+    document.getElementById('loginModal').style.display = 'none';
+  }
+
+  // 登录注册切换
+  let isLogin = true;
+  function switchTab(idx) {
+    isLogin = idx === 0;
+    const tabs = document.querySelectorAll('.login-tab');
+    tabs[0].classList.toggle('active', idx === 0);
+    tabs[1].classList.toggle('active', idx === 1);
+  }
+</script>
+</body>
+</html>
